@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ============================================================
+  ATISHAYA JAIN — Personal Portfolio
+  Assignment: Single-page portfolio built from scratch
+  Structure: Pure HTML5 + embedded CSS (no external frameworks)
+  Sections: About Me | Education | Skills | Hobbies & Interests
+  ============================================================
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atishaya Jain — Portfolio</title>
+
+  <!-- Google Fonts: Syne (display/headings) + Inter (body) — loaded via single CDN link -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — All colors, fonts, and sizes defined here.
+       Change these variables to retheme the entire page at once.
+       ============================================================ */
+    :root {
+      --ink:        #0e0e12;       /* near-black for text */
+      --paper:      #f7f6f2;       /* warm off-white background */
+      --card:       #ffffff;       /* pure white card surfaces */
+      --accent:     #2a52be;       /* cobalt blue — primary brand color */
+      --accent-lt:  #dde4f7;       /* light tint for backgrounds */
+      --gold:       #c9a84c;       /* warm gold for highlights */
+      --muted:      #6b7280;       /* secondary / caption text */
+      --border:     #e5e7eb;       /* subtle dividers */
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --radius: 12px;
+      --shadow: 0 2px 16px rgba(14,14,18,0.07);
+    }
+
+    /* ============================================================
+       RESET & BASE STYLES
+       Removes browser inconsistencies and sets sensible defaults.
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       LAYOUT UTILITY
+       .container centers content and caps max width.
+       ============================================================ */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       NAVIGATION BAR
+       Sticky top nav with logo area + anchor links.
+       ============================================================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    /* Logo / org badge */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo .logo-box {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .nav-logo .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 180px;
+      line-height: 1.2;
+    }
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ============================================================
+       HERO / ABOUT ME SECTION
+       Full-width header with name, tagline, and intro paragraph.
+       ============================================================ */
+    #about {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .hero-name span {
+      /* accent underline on last name — the page's signature element */
+      display: inline;
+      background: linear-gradient(to right, var(--accent-lt) 0%, var(--accent-lt) 100%);
+      background-size: 100% 0.35em;
+      background-position: 0 88%;
+      background-repeat: no-repeat;
+    }
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+    .hero-bio {
+      font-size: 1rem;
+      max-width: 560px;
+      line-height: 1.8;
+      color: #3a3a42;
+    }
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-lt);
+      border-radius: 20px;
+      padding: 6px 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .contact-pill:hover { background: #c5d1f5; text-decoration: none; }
+    /* Avatar placeholder */
+    .hero-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-lt) 0%, #c5d1f5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+      border: 3px solid var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    /* ============================================================
+       SECTION SHARED STYLES
+       Reusable heading/spacing pattern used across all sections.
+       ============================================================ */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+
+    /* ============================================================
+       EDUCATION SECTION
+       Timeline-style layout for academic milestones.
+       ============================================================ */
+    .edu-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    /* Each education entry is a card with a left colored border */
+    .edu-card {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 28px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .edu-card:last-child { border-bottom: 1px solid var(--border); }
+    .edu-year {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .edu-year small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0;
+    }
+    .edu-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .edu-info .institution {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .edu-score {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-lt);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Work Experience inside Education section */
+    .work-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      margin-top: 40px;
+    }
+    .work-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .work-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .work-meta .tag {
+      background: #f1f1f5;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-weight: 500;
+    }
+    .work-bullets { padding-left: 0; }
+    .work-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.93rem;
+      color: #3a3a42;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+    .work-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+      top: 2px;
+    }
+    .work-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: #fdf6e3;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* ============================================================
+       SKILLS SECTION
+       Tag cloud + rated skill cards.
+       ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .skill-group-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      background: var(--paper);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .skill-tag.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .skill-tag.gold {
+      background: #fdf6e3;
+      color: #8a6300;
+      border-color: #e8d396;
+    }
+    /* HackerRank rating badges */
+    .hr-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .hr-row:first-child { margin-top: 0; }
+    .hr-label { font-size: 0.88rem; color: var(--ink); font-weight: 500; flex: 1; }
+    .stars { color: var(--gold); font-size: 0.82rem; letter-spacing: 1px; }
+    .cert-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #e6f0e6;
+      color: #2a6b2a;
+    }
+
+    /* ============================================================
+       HOBBIES & INTERESTS SECTION
+       Card grid with icons and short descriptions.
+       ============================================================ */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .hobby-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hobby-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(14,14,18,0.1);
+    }
+    .hobby-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .hobby-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .hobby-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FOOTER
+       Simple closing with name + contact.
+       ============================================================ */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .footer-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-meta a { color: var(--accent); }
+
+    /* ============================================================
+       RESPONSIVE — Collapses to single column on mobile
+       ============================================================ */
+    @media (max-width: 640px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-avatar { width: 100px; height: 100px; font-size: 2rem; }
+      .edu-card { grid-template-columns: 1fr; gap: 4px; }
+      .nav-links { gap: 16px; }
+      .nav-logo .logo-sub { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       Sticky bar that stays visible as the user scrolls.
+       The logo represents X-SYS, the student organization at XIMB.
+       ============================================================ -->
+  <nav>
+    <div class="container nav-inner">
+
+      <!-- Organizational logo placeholder -->
+      <a href="#about" class="nav-logo">
+        <div class="logo-box">X-SYS</div>
+        <span class="logo-sub">The Systems Association of XIMB</span>
+      </a>
+
+      <!-- Anchor links jump to each section on the page -->
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#hobbies">Interests</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SECTION 1: ABOUT ME
+       The hero introduces Atishaya at a glance — name, role summary,
+       and a short bio drawn directly from the resume.
+       ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">Portfolio · 2025</p>
+
+          <!-- The underline highlight on "Jain" is the page's signature design element -->
+          <h1 class="hero-name">Atishaya <span>Jain</span></h1>
+
+          <p class="hero-tagline">
+            Software Engineer &amp; QA Specialist · Noida, India
+          </p>
+
+          <p class="hero-bio">
+            I'm a Computer Science graduate and former Associate Software Engineer at Deloitte,
+            where I led quality assurance for investment platforms trusted by firms like J.P. Morgan
+            and PIMCO. Beyond code and test suites, I've taught underprivileged students, performed
+            stand-up comedy, and earned guitar certifications from Trinity College London — I believe
+            the best engineers are curious about everything.
+          </p>
+
+          <!-- Contact pills link out to email, LinkedIn, and phone -->
+          <div class="hero-contacts">
+            <a class="contact-pill" href="mailto:atishaya01@gmail.com">
+              ✉ atishaya01@gmail.com
+            </a>
+            <a class="contact-pill" href="https://www.linkedin.com/in/atishaya-jain" target="_blank">
+              🔗 LinkedIn
+            </a>
+            <a class="contact-pill" href="tel:+919899267241">
+              📞 +91 98992 67241
+            </a>
+          </div>
+        </div>
+
+        <!-- Avatar: initials placeholder (replace src with a real photo) -->
+        <div class="hero-avatar" aria-label="Atishaya Jain avatar">AJ</div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2: BACKGROUND & EDUCATION
+       Timeline of academic milestones + full-time work experience.
+       ============================================================ -->
+  <section id="education">
+    <div class="container">
+
+      <p class="section-label">Background</p>
+      <h2 class="section-title">Education &amp; Experience</h2>
+
+      <!-- Education timeline — newest first -->
+      <div class="edu-timeline">
+
+        <!-- B.Tech entry -->
+        <div class="edu-card">
+          <div class="edu-year">
+            2023
+            <small>B.Tech · CSE</small>
+          </div>
+          <div class="edu-info">
+            <h3>Bachelor of Technology — Computer Science &amp; Engineering</h3>
+            <p class="institution">Jaypee Institute of Information Technology</p>
+            <span class="edu-score">73.15%</span>
+          </div>
+        </div>
+
+        <!-- Class XII entry -->
+        <div class="edu-card">
+          <div class="edu-year">
+            2019
+            <small>Class XII</small>
+          </div>
+          <div class="edu-info">
+            <h3>Senior Secondary (Science Stream)</h3>
+            <p class="institution">ASN Sr Secondary School</p>
+            <span class="edu-score">90.6%</span>
+          </div>
+        </div>
+
+        <!-- Class X entry -->
+        <div class="edu-card">
+          <div class="edu-year">
+            2017
+            <small>Class X</small>
+          </div>
+          <div class="edu-info">
+            <h3>Secondary School Certificate</h3>
+            <p class="institution">The Khaitan School</p>
+            <span class="edu-score">95%</span>
+          </div>
+        </div>
+
+      </div><!-- /.edu-timeline -->
+
+      <!-- Work experience card below the education timeline -->
+      <div class="work-card">
+        <h3>Associate Software Engineer</h3>
+        <div class="work-meta">
+          <span class="tag">Deloitte USI</span>
+          <span>Jan 2024 – Sept 2025</span>
+          <span>Full-Time</span>
+        </div>
+        <ul class="work-bullets">
+          <li>Supported QA for a large-scale investment management platform serving multinational clients including J.P. Morgan and PIMCO.</li>
+          <li>Executed upgrade, black-box, and regression testing to validate new features and maintain system stability.</li>
+          <li>Collaborated with developers and business analysts during requirement gathering and feature validation sprints.</li>
+        </ul>
+        <!-- Stand-out achievement callout -->
+        <div class="work-highlight">
+          🏆 Personally documented 110+ of 200+ defects identified in a single one-month upgrade cycle
+        </div>
+      </div>
+
+      <!-- Earlier internship roles, presented as lighter sub-cards -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-top:20px;">
+
+        <div class="work-card" style="padding:20px 24px;">
+          <h3 style="font-size:0.95rem;">Teaching Advisor</h3>
+          <div class="work-meta"><span class="tag">Volunteer</span><span>Jun–Dec 2023</span></div>
+          <p style="font-size:0.85rem;color:#3a3a42;">Taught underprivileged students preparing for Class XII board examinations.</p>
+        </div>
+
+        <div class="work-card" style="padding:20px 24px;">
+          <h3 style="font-size:0.95rem;">Industrial Trainee</h3>
+          <div class="work-meta"><span class="tag">GAIL</span><span>Jun–Jul 2022</span></div>
+          <p style="font-size:0.85rem;color:#3a3a42;">Worked on a Purchase Order Tracker using SAP BW, BEX &amp; BO modules.</p>
+        </div>
+
+        <div class="work-card" style="padding:20px 24px;">
+          <h3 style="font-size:0.95rem;">Student Intern</h3>
+          <div class="work-meta"><span class="tag">Verzeo</span><span>Nov 2020–Jan 2021</span></div>
+          <p style="font-size:0.85rem;color:#3a3a42;">Trained in Machine Learning fundamentals before project assignments.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3: SKILLS
+       Grouped by category: Programming, Testing/QA, Data Platforms,
+       and verified ratings from HackerRank.
+       ============================================================ -->
+  <section id="skills">
+    <div class="container">
+
+      <p class="section-label">Technical Profile</p>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+
+      <div class="skills-grid">
+
+        <!-- Programming Languages -->
+        <div class="skill-group">
+          <p class="skill-group-title">Programming</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Python</span>
+            <span class="skill-tag primary">SQL</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">HTML &amp; CSS</span>
+            <span class="skill-tag">Machine Learning</span>
+          </div>
+        </div>
+
+        <!-- QA & Testing -->
+        <div class="skill-group">
+          <p class="skill-group-title">QA &amp; Testing</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Black-Box Testing</span>
+            <span class="skill-tag primary">Regression Testing</span>
+            <span class="skill-tag">Upgrade Testing</span>
+            <span class="skill-tag">Defect Tracking</span>
+            <span class="skill-tag">Test Case Design</span>
+          </div>
+        </div>
+
+        <!-- Enterprise / Platforms -->
+        <div class="skill-group">
+          <p class="skill-group-title">Platforms &amp; Tools</p>
+          <div class="skill-tags">
+            <span class="skill-tag gold">SAP BW</span>
+            <span class="skill-tag gold">SAP BEX</span>
+            <span class="skill-tag gold">SAP BO</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Jira</span>
+          </div>
+        </div>
+
+        <!-- HackerRank ratings -->
+        <div class="skill-group">
+          <p class="skill-group-title">HackerRank Verified</p>
+
+          <div class="hr-row">
+            <span class="hr-label">Python</span>
+            <span class="stars">★★★★★</span>
+            <span class="cert-badge">Certified</span>
+          </div>
+
+          <div class="hr-row" style="margin-top:10px;">
+            <span class="hr-label">Problem Solving</span>
+            <span class="stars">★★★★★★</span>
+          </div>
+
+          <div class="hr-row" style="margin-top:10px;">
+            <span class="hr-label">SQL</span>
+            <span class="stars">★★★★★</span>
+            <span class="cert-badge">Intermediate</span>
+          </div>
+
+          <p style="margin-top:14px; font-size:0.78rem; color:var(--muted);">
+            Python World Rank: 54,000 · Best achieved: <strong>7,000</strong>
+          </p>
+        </div>
+
+      </div><!-- /.skills-grid -->
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4: HOBBIES & INTERESTS
+       Showcases the human side — what Atishaya does outside of work.
+       ============================================================ -->
+  <section id="hobbies">
+    <div class="container">
+
+      <p class="section-label">Life Outside Work</p>
+      <h2 class="section-title">Hobbies &amp; Interests</h2>
+
+      <div class="hobbies-grid">
+
+        <!-- Stand-up Comedy -->
+        <div class="hobby-card">
+          <span class="hobby-icon">🎤</span>
+          <p class="hobby-title">Stand-Up Comedy</p>
+          <p class="hobby-desc">
+            Member of Sarkasm Society at JIIT. Performed at open mics and
+            conducted comedy workshops for incoming students — writing the
+            joke is just debugging with punchlines.
+          </p>
+        </div>
+
+        <!-- Guitar -->
+        <div class="hobby-card">
+          <span class="hobby-icon">🎸</span>
+          <p class="hobby-title">Acoustic Guitar</p>
+          <p class="hobby-desc">
+            Grade Initial, 1 &amp; 2 certified by Trinity College, London
+            (2014–2017). Music was the first system I learned to read.
+          </p>
+        </div>
+
+        <!-- Teaching -->
+        <div class="hobby-card">
+          <span class="hobby-icon">📚</span>
+          <p class="hobby-title">Teaching &amp; Mentoring</p>
+          <p class="hobby-desc">
+            Voluntarily taught underprivileged Class XII students and
+            served as a Training &amp; Placement Coordinator, helping
+            peers navigate campus recruitment and resume reviews.
+          </p>
+        </div>
+
+        <!-- Sports & Fitness -->
+        <div class="hobby-card">
+          <span class="hobby-icon">⚽</span>
+          <p class="hobby-title">Sports</p>
+          <p class="hobby-desc">
+            A consistent sports enthusiast — staying active keeps the
+            mind sharp for late-night debugging sessions.
+          </p>
+        </div>
+
+        <!-- Storytelling / Media -->
+        <div class="hobby-card">
+          <span class="hobby-icon">🎬</span>
+          <p class="hobby-title">Storytelling &amp; Media</p>
+          <p class="hobby-desc">
+            Passionate about how stories are constructed — whether in
+            stand-up sets, films, or data narratives. Good engineering
+            is always good storytelling.
+          </p>
+        </div>
+
+        <!-- Problem Solving (competitive) -->
+        <div class="hobby-card">
+          <span class="hobby-icon">🧩</span>
+          <p class="hobby-title">Competitive Coding</p>
+          <p class="hobby-desc">
+            6-star Problem Solving on HackerRank. Best global Python
+            rank of 7,000. Enjoys the puzzle as much as the solution.
+          </p>
+        </div>
+
+      </div><!-- /.hobbies-grid -->
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       Simple closing with contact info and X-SYS attribution.
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <p class="footer-name">Atishaya Jain</p>
+      <p class="footer-meta">
+        <a href="mailto:atishaya01@gmail.com">atishaya01@gmail.com</a>
+        &nbsp;·&nbsp;
+        Noida, India
+        &nbsp;·&nbsp;
+        Made for X-SYS: The Systems Association of XIMB
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
